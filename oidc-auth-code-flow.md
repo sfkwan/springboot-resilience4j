@@ -37,7 +37,7 @@ sequenceDiagram
     activate API
     API->>OIDC: POST /token
     OIDC->>IDP: POST /oauth2/token
-    Note over OIDC, IDP: Token request body:<br/>code=<auth_code><br/>redirect_uri=<redirect_uri><br/>grant_type=authorization_code<br/>client_id=<client_id><br/>client_secret=<client_secret><br/>Only required for confidential clients (web apps)
+    Note over OIDC, IDP: Request body:<br/>code=<auth_code><br/>redirect_uri=<redirect_uri><br/>grant_type=authorization_code<br/>client_id=<client_id><br/>client_secret=<client_secret><br/>Only required for confidential clients (web apps)
     API-->>Web: Return login URL
     IDP-->>OIDC: Return access token + ID token + refresh token
     OIDC-->>API: Set access token + ID token + refresh token in cookies with HttpOnly and Secure flags <br/>Only accessible by the server
