@@ -45,10 +45,16 @@ sequenceDiagram
   Note over Web, API: Access token will be automatically included in requests to the backend service <br/>because OIDC integrator service and Backend service is under the same domain.
 
   activate API
+  API->>API: Validate access token
+
   API->>BE: Access backend service
   BE-->>API: Return secured resource
   API-->>Web: Return secured resource
   deactivate API
+
+
+
+
 
 
 
